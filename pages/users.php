@@ -55,7 +55,7 @@ $langs = available_langs();
   <tbody>
   <?php foreach ($users as $u): $self = (int)$u['id'] === (int)$ME['id']; ?>
     <tr class="<?= $u['active'] ? '' : 'done' ?>">
-      <td><strong><?= e($u['name']) ?></strong><?= $self ? ' <span class="muted small">(' . e(t('you')) . ')</span>' : '' ?></td>
+      <td class="nowrap"><strong><?= e($u['name']) ?></strong><?= $self ? ' <span class="muted small">(' . e(t('you')) . ')</span>' : '' ?></td>
       <td><?= e($u['email']) ?></td>
       <td>
         <?php if ($self): ?><?= e($roles[$u['role']] ?? $u['role']) ?>
@@ -68,7 +68,7 @@ $langs = available_langs();
       <td class="num"><?= (int)$u['deals_open'] ?></td>
       <td class="num"><?= (int)$u['tasks_open'] ?></td>
       <td><?= $u['active'] ? '<span class="badge green">' . e(t('active')) . '</span>' : '<span class="badge">' . e(t('inactive')) . '</span>' ?></td>
-      <td class="nowrap">
+      <td class="row-actions">
         <?php if (!$self): ?>
           <form method="post" class="inline"><?= csrf_field() ?><input type="hidden" name="action" value="toggle"><input type="hidden" name="id" value="<?= $u['id'] ?>">
             <button class="link small"><?= e($u['active'] ? t('deactivate') : t('activate')) ?></button></form>
@@ -84,7 +84,7 @@ $langs = available_langs();
 </table>
 </div>
 
-<h2><?= e(t('New user')) ?></h2>
+<h2 class="section-gap"><?= e(t('New user')) ?></h2>
 <?php foreach ($errors as $er): ?><div class="flash err"><?= e($er) ?></div><?php endforeach; ?>
 <form method="post" class="card form grid-form">
   <?= csrf_field() ?><input type="hidden" name="action" value="create">
