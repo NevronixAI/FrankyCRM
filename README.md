@@ -1,241 +1,252 @@
-FrankyCRM
-
-A tiny, self-hosted CRM for small teams. Deals, tasks, notes, files, deadlines and a dashboard, in plain PHP. Upload it to any shared host and it runs.
-
-Български · English
-
-▶ Try the live demo: log in with demo@demo.com / demo1234
-
-FrankyCRM dashboard
-
-The name comes from frank: open, honest and straightforward. FrankyCRM is open source, hides nothing and keeps everything simple.
-
-Runs on any shared hosting. Plain PHP with no framework, no Composer and no build step. Standard Apache + PHP 8.1 + MySQL hosting is all it needs.
-Installs in 5 minutes. Upload the files, open your site and fill in one form.
-Made for small teams. Built for 2–20 people who need a shared view of deals and tasks, not a sales department.
-English and Bulgarian. Each user picks their own language, and adding a new one takes a single file.
-Your data stays with you. It lives in your own MySQL/MariaDB database or a single SQLite file.
-Contents
-Live demo
-Installation
-A tour of FrankyCRM
-Configuration
-Languages
-Troubleshooting
-Security
-Backups and updates
-For developers
-Live demo
-
-Try FrankyCRM before installing it:
-
-	
-URL	https://franky.nevronix.com
-Email	demo@demo.com
-Password	demo1234
-
-The demo is shared with everyone, so please don't enter real customer data. Its data may be reset from time to time.
-
-Installation
-
-You need: a hosting account with PHP 8.1 or newer and MySQL. Almost every shared host has both, including cPanel, Plesk, SiteGround and Hostinger.
-
-1. Download
-
-On GitHub, click Code → Download ZIP, or download the latest release.
-
-2. Create a database
-
-In cPanel open MySQL® Database Wizard:
-
-Create a database, for example frankycrm.
-Create a user with a strong password.
-Tick ALL PRIVILEGES and finish.
-
-Write down the three values: database name, user and password. cPanel usually adds your account name in front, for example myacc_frankycrm. Use the full names exactly as cPanel shows them.
-
-3. Upload the files to your site's main folder
-
-In cPanel open File Manager and go to public_html, the main folder of your website.
-
-Click Upload and upload the ZIP.
-Right-click the ZIP and choose Extract.
-Open the extracted folder (for example frankycrm-main), select all files and move them to public_html.
-Delete the empty folder and the ZIP.
-
-When you are done, index.php, install.php and the uploads folder must be directly inside public_html.
-
-Don't forget the hidden files. The .htaccess files protect your configuration and uploaded documents. In File Manager open Settings → Show Hidden Files (dotfiles) before you select and move everything.
-
-You can also upload with an FTP client such as FileZilla. Upload the contents of the folder, not the folder itself, and turn on Server → Force showing hidden files so that .htaccess is included.
-
-The docs/ and .github/ folders aren't needed on the server. You can leave them out.
-
-4. Run the installer
-
-Open your website, for example https://yourcompany.com. FrankyCRM notices it isn't installed yet and opens the installer.
-
-<p align="center"><img src="docs/screenshots/install-1-form.png" width="560" alt="The FrankyCRM installer"></p>
-
-Fill in:
-
-Database: the three values from step 2. Host is almost always localhost.
-Application: the name shown in the header, the default language, currency and time zone.
-Administrator: your name, email and password. This is your login.
-
-Click Install.
-
-Done	Log in
-Installation complete	Login
-5. Delete install.php and log in
-
-In File Manager, delete install.php from public_html. Then click Go to login and sign in with the email and password from step 4.
-
-Add your colleagues under Users and you're ready.
-
-Install in a subfolder or on a subdomain instead? Both work. Put the files in public_html/crm/ and open yourcompany.com/crm, or create a subdomain such as crm.yourcompany.com in cPanel and upload the files to its folder.
-
-No MySQL? Choose SQLite in the installer. Everything then lives in one file inside uploads/, and you can skip step 2.
-
-A tour of FrankyCRM
-Dashboard
-
-When you log in, the dashboard shows:
-
-active deals and their value, and the deals won this month;
-open and overdue tasks, and the pipeline by stage;
-everything due in the next 7 days;
-your own tasks and what the team did recently.
-
-Dashboard
-
-Deals
-
-Each deal has a company, contact, value, stage, owner and deadline. You can see them as a list with filters, search and sorting, or as a board with one column per stage.
-
-List	Board
-Deals list	Deals board
-Deal page
-
-Everything about a deal is on one page:
-
-the details;
-the tasks, with one-click done;
-the notes from calls and meetings;
-the attached files.
-
-You change the stage from the dropdown in the top right.
-
-Deal page
-
-Tasks
-
-Tasks can belong to a deal or stand alone. Each one has an assignee, deadline, priority and status, and quick filters show Mine, Overdue, Today and This week.
-
-Task list	Editing a task
-Tasks	Task
-Deadlines
-
-Every open deadline from deals and tasks appears in a monthly calendar and in a grouped list: overdue, today, the next 7 days, within 30 days and later. You can show them for everyone or only for yourself.
-
-Deadlines
-
-Users
-
-Administrators add colleagues, change roles, reset passwords and deactivate people who leave. Their history is kept.
-
-Users
-
-New deal
-
-New deal
-
-On the phone
-
-The whole interface works on mobile. On a small screen the menu folds away behind the ☰ button.
-
-	
-<img src="docs/screenshots/mobile-dashboard.png" width="300" alt="Mobile dashboard">	<img src="docs/screenshots/mobile-deal.png" width="300" alt="Mobile deal">
-In Bulgarian
-
-Each user picks their language from the header or in their profile. Dates, numbers and the calendar follow the language too.
-
-Bulgarian interface
-
-Configuration
-
-The installer creates config.php. You can edit it later in File Manager. See config.sample.php for every option.
-
-Setting	What it does
-app_name	The name shown in the header
-default_lang	Language of the login page and of new users (en or bg)
-currency, timezone	Currency shown next to values, and the time zone for dates
-stages	Pipeline stages in order. Add your own as 'key' => 'Label'. Keep won and lost, because they mark a deal as closed.
-max_upload, allowed_ext	Maximum file size and the allowed file types
-Languages
+<div align="center">
+
+# FrankyCRM
+
+### The tiny, self-hosted CRM for small teams
+
+Deals, tasks, notes, files and deadlines in one clean dashboard.<br>
+Plain PHP, no dependencies. Upload it to any shared host and it just runs.
+
+<br>
+
+[![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![MySQL or SQLite](https://img.shields.io/badge/DB-MySQL%20%7C%20SQLite-4479A1?logo=mysql&logoColor=white)](#-installation)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-zero-2ea44f)](#-why-frankycrm)
+[![English and Bulgarian](https://img.shields.io/badge/i18n-EN%20%7C%20BG-f39c12)](lang/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+<br>
+
+<a href="https://franky.nevronix.com/">
+  <img src="https://img.shields.io/badge/%E2%96%B6%20%20Try%20the%20live%20demo-franky.nevronix.com-2f5bea?style=for-the-badge" alt="Try the live demo" height="40">
+</a>
+
+<sub>Log in with <b><code>demo@demo.com</code></b> / <b><code>demo1234</code></b>. No sign-up needed.<br>
+This is a shared playground filled with sample data and reset regularly, so click around freely, but please don't enter real customer details.</sub>
+
+<br><br>
+
+<a href="https://franky.nevronix.com/"><img src="docs/screenshots/hero.png" alt="FrankyCRM dashboard" width="100%"></a>
+
+<sub>English · <a href="README.bg.md">Български</a></sub>
+
+</div>
+
+<br>
+
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/deals-board.png" alt="Deals board"><p align="center"><b>Pipeline board</b>: every deal by stage, at a glance</p></td>
+    <td width="50%"><img src="docs/screenshots/deal.png" alt="Deal page"><p align="center"><b>Deal page</b>: details, tasks, notes and files in one place</p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/tasks.png" alt="Tasks"><p align="center"><b>Tasks</b>: assign, prioritise and tick off with one click</p></td>
+    <td><img src="docs/screenshots/deadlines.png" alt="Deadlines"><p align="center"><b>Deadlines</b>: calendar and overdue list for the whole team</p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/deals-list.png" alt="Deals list"><p align="center"><b>Deals list</b>: search, filter and sort</p></td>
+    <td><img src="docs/screenshots/users.png" alt="Users"><p align="center"><b>Team</b>: roles, languages and access</p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/task-edit.png" alt="Task"><p align="center"><b>Task details</b>: deadline, priority, status</p></td>
+    <td><img src="docs/screenshots/dashboard-bg.png" alt="Bulgarian interface"><p align="center"><b>Bilingual</b>: every user picks English or Bulgarian</p></td>
+  </tr>
+</table>
+
+## ✨ Why FrankyCRM
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h4>🚀 Runs anywhere</h4>
+      Standard shared hosting with Apache, PHP 8.1 and MySQL is all it needs. No Composer, no Node, no build step and no server setup.
+    </td>
+    <td width="33%" valign="top">
+      <h4>⚡ Five-minute install</h4>
+      Upload the files, open your site and fill in one form. The installer creates the database tables and your admin account.
+    </td>
+    <td width="33%" valign="top">
+      <h4>🔒 Your data, your server</h4>
+      Data stays in your own MySQL/MariaDB database or a single SQLite file. No subscriptions, no per-seat pricing and no tracking.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h4>🎯 Just what small teams need</h4>
+      Deals, tasks, notes, files, deadlines and a dashboard. Nothing you'll never use.
+    </td>
+    <td valign="top">
+      <h4>🌍 Multilingual</h4>
+      English and Bulgarian are built in, and each user picks their own. Adding a language takes one file.
+    </td>
+    <td valign="top">
+      <h4>🧩 Easy to change</h4>
+      About 2,000 lines of readable PHP. You can audit it in an afternoon and adapt it to your team.
+    </td>
+  </tr>
+</table>
+
+### Features
+
+- **Dashboard:** pipeline value, deals won this month, open and overdue tasks, pipeline by stage, deadlines in the next 7 days and team activity
+- **Deals:** company, contact, value, stage, owner and deadline, shown as a list or a board, with one-click stage changes
+- **Tasks:** linked to a deal or standalone, with assignee, priority, status and quick filters (mine, overdue, today, this week)
+- **Notes and files:** a timeline of calls and meetings, plus documents attached to each deal
+- **Deadlines:** a monthly calendar and a grouped list, for everyone or just you
+- **Users:** admin and user roles, deactivation (history is kept), password reset and a language per user
+- **Mobile-friendly**, with search across deals, companies and contacts
+
+## 🚀 Installation
+
+**You need** hosting with **PHP 8.1+** and **MySQL**. Almost every shared host has both, including cPanel, Plesk, SiteGround and Hostinger.
+
+1. **Download** the ZIP from GitHub (**Code → Download ZIP**).
+2. **Create a database.** In cPanel, open **MySQL® Database Wizard**, create a database and a user, and give the user **ALL PRIVILEGES**. Note the database name, user and password.
+3. **Upload the files** into your site's main folder, `public_html`. In File Manager:
+   1. upload the ZIP and choose **Extract**;
+   2. open the extracted folder and move **all its files** into `public_html`;
+   3. turn on **Settings → Show Hidden Files** so the `.htaccess` files are moved too.
+
+   When you're done, `index.php` must sit directly in `public_html`.
+4. **Open your website.** The installer starts automatically. Enter the database details and create your admin account.
+5. **Delete `install.php`** and log in.
+
+<table>
+  <tr>
+    <td width="50%" rowspan="2" valign="top"><img src="docs/screenshots/install-1-form.png" alt="Installer"><p align="center"><b>1.</b> Fill in one form</p></td>
+    <td width="50%" valign="top"><img src="docs/screenshots/install-2-done.png" alt="Done"><p align="center"><b>2.</b> Done in seconds</p></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/install-3-login.png" alt="Login"><p align="center"><b>3.</b> Log in and invite your team</p></td>
+  </tr>
+</table>
+
+> [!TIP]
+> **No MySQL?** Choose **SQLite** in the installer and skip step 2.
+> **Prefer a subfolder or subdomain?** Both work, for example `yourcompany.com/crm` or `crm.yourcompany.com`.
+
+> [!IMPORTANT]
+> In cPanel, database names usually start with your account name (`myacc_frankycrm`). Use them exactly as shown. Always serve FrankyCRM over **HTTPS**, and delete `install.php` after installing.
+
+<details>
+<summary><b>🛠️ Troubleshooting</b></summary>
+
+<br>
+
+| Problem | Fix |
+|---|---|
+| Blank page or **500 error** | Your PHP version is probably too old. In cPanel open **Select PHP Version** and choose 8.1 or newer. |
+| **Access denied for user** | Check the database name and user (usually `myacc_…`), and make sure the user is added to the database with all privileges. |
+| **uploads/ is not writable** | In File Manager right-click `uploads` → **Change Permissions** → `755`. If that doesn't help, use `775`. |
+| Installer shows the content of `config.php` | PHP couldn't create the file. Create `config.php` in `public_html` and paste the content shown. |
+| Large files fail to upload | Raise `upload_max_filesize` and `post_max_size` in **Select PHP Version → Options**. |
+| Wrong times | Set `timezone` in `config.php`, for example `Europe/London`. |
+
+</details>
+
+<details>
+<summary><b>⚙️ Configuration</b></summary>
+
+<br>
+
+The installer creates `config.php`, which you can edit later. Every option is described in [`config.sample.php`](config.sample.php).
+
+| Setting | What it does |
+|---|---|
+| `app_name` | The name shown in the header |
+| `default_lang` | Language of the login page and of new users (`en` or `bg`) |
+| `currency`, `timezone` | Currency shown next to values, and the time zone for dates |
+| `stages` | Pipeline stages in order. Add your own as `'key' => 'Label'`. Keep `won` and `lost`, because they mark a deal as closed. |
+| `max_upload`, `allowed_ext` | Upload size limit and the allowed file types |
+
+</details>
+
+<details>
+<summary><b>🌍 Languages</b></summary>
+
+<br>
 
 FrankyCRM picks the language in this order:
-
-the user's choice in their profile;
-the last language chosen on this browser;
-the browser's language;
-default_lang from config.php.
+1. the user's choice in their profile;
+2. the last language chosen on this browser;
+3. the browser's language;
+4. `default_lang`.
 
 To add a language:
 
-bash
+```bash
 php tools/i18n-check.php --stub de > lang/de.php   # every string, ready to translate
-# copy the 'meta' block from lang/en.php and adapt dates, separators, month names
 php tools/i18n-check.php                           # shows anything still missing
+```
 
-The new language appears in the switcher automatically. Translations are very welcome as pull requests.
+Copy the `meta` block (date formats, separators, month names) from `lang/en.php`. The new language appears in the switcher automatically. Translations are very welcome as pull requests.
 
-Troubleshooting
-Problem	Fix
-Blank page or 500 error	Your PHP version is probably too old. In cPanel open Select PHP Version and choose 8.1 or newer.
-Access denied for user in the installer	Check the database name and user. In cPanel they usually start with your account name (myacc_…), and the user must be added to the database with all privileges.
-The uploads/ folder is not writable	In File Manager right-click uploads → Change Permissions → 755. If that doesn't help, use 775.
-The installer shows the content of config.php	PHP couldn't create the file. Create config.php in public_html yourself and paste the content shown.
-Large files fail to upload	Raise upload_max_filesize and post_max_size under Select PHP Version → Options in cPanel.
-Wrong times on tasks	Set timezone in config.php, for example Europe/London.
-Security
-Passwords are hashed with password_hash(). Every form has CSRF protection, all database queries use prepared statements and all output is escaped.
-Uploaded files get random names. Only allowed file types are accepted, and only logged-in users can download them.
-The included .htaccess files block direct access to config.php, uploads/, inc/, pages/, lang/ and tools/.
-Repeated failed logins are slowed down.
+</details>
 
-Always use HTTPS. Let's Encrypt certificates are free in most hosting panels.
+<details>
+<summary><b>🔐 Security</b></summary>
 
-Delete install.php after installing.
+<br>
 
-On nginx there is no .htaccess, so deny those paths in your server config.
+- Passwords are hashed with `password_hash()`, and sessions are regenerated on login.
+- Every form has CSRF protection, all SQL uses prepared statements and all output is escaped.
+- Uploaded files get random names. Only whitelisted file types are accepted, and only logged-in users can download them.
+- `.htaccess` blocks direct access to `config.php`, `uploads/`, `inc/`, `pages/`, `lang/` and `tools/`. On nginx, add equivalent rules.
+- Repeated failed logins are slowed down.
 
-To report a vulnerability, see SECURITY.md.
+Found a vulnerability? See [SECURITY.md](SECURITY.md).
 
-Backups and updates
+</details>
 
-Backup: in cPanel, export the database through phpMyAdmin → Export, and download the uploads/ folder. With SQLite the database is the .sqlite file inside uploads/.
+<details>
+<summary><b>💾 Backups and updates</b></summary>
 
-Update:
+<br>
 
-Back up first.
-Upload the new files over the old ones. Don't touch config.php or uploads/.
-Delete install.php again.
-For developers
-bash
-php -S localhost:8000        # then open http://localhost:8000 and choose SQLite
+**Backup:** export the database in **phpMyAdmin → Export** and download the `uploads/` folder. With SQLite, the database is the `.sqlite` file in `uploads/`.
+
+**Update:**
+1. Back up first.
+2. Upload the new files over the old ones. Don't touch `config.php` or `uploads/`.
+3. Delete `install.php` again.
+
+</details>
+
+<details>
+<summary><b>👩‍💻 Development</b></summary>
+
+<br>
+
+```bash
+php -S localhost:8000      # open http://localhost:8000 and choose SQLite
+```
+
+```
 index.php        router and layout (?p=dashboard, deals, …)
-login.php, logout.php, download.php, install.php
 inc/             bootstrap (db, auth, helpers), i18n, schema
 pages/           one file per screen
 lang/            en.php (locale settings), bg.php (translations)
 assets/          style.css, app.js
 tools/           i18n-check.php
 uploads/         uploaded files (and the SQLite database)
-docs/            screenshots for this README (not needed on the server)
+docs/            README screenshots (not needed on the server)
+```
 
-Bug reports, translations and small focused pull requests are welcome. Read CONTRIBUTING.md first. FrankyCRM deliberately stays small and dependency-free, so please open an issue before starting a large feature.
+</details>
 
-License
+## 🤝 Contributing
 
-MIT. Free for personal and commercial use.
+Bug reports, translations and small, focused pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. FrankyCRM deliberately stays small and dependency-free, so open an issue before starting a big feature.
+
+<div align="center">
+
+<br>
+
+**[▶ Try the demo](https://franky.nevronix.com/)** · **[Report a bug](https://github.com/NevronixAI/FrankyCRM/issues)** · **[Request a feature](https://github.com/NevronixAI/FrankyCRM/issues)**
+
+<sub>Released under the [MIT License](LICENSE). Free for personal and commercial use.<br>
+The name comes from *frank*: open, honest and straightforward.</sub>
+
+</div>
